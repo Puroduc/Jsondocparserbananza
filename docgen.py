@@ -22,9 +22,21 @@ def gibberish():
     return ''.join(random.choice(string.ascii_uppercase) for _ in range(6))
 
 class docugen:
-    """Генератор всех видов документов, используемых алгоритмом."""
+    """Генератор всех видов документов, используемых алгоритмом.
+    
+    Генерирует документы в соответствии с активным ныне сценарием
+    """
 
     def passportgen():
+        """Генератор паспортов. Используется во всех сценариях.
+        
+        Данные:
+            'NameofRegistration': ФИ проверяемого
+            'Sex': Пол проверяемого
+            'CountryOfOrigin': Страна рождения проверяемого
+            'ExpirationDate': Срок истечения действия документа
+            'Id': Айди паспорта, используемый при оформлении всего сопутствующего пакета документов
+        """
         dic = {'info': {} }
         d = [{'NameofRegistration': random.choice(surnamedict) + " " + random.choice(namedict) if successrate() else gibberish()}, 
                 {'Sex': 'M' if random.randint(1, 2) == 2 else 'F'}, 
@@ -39,6 +51,14 @@ class docugen:
         json.dump(passportgen(), outfile, indent=4)
 
     def permitgen():
+        """Генератор разрешений на въезд. Используется в сценариях 
+        
+        Данные:
+            'NameofRegistration': ФИ проверяемого
+            'PassportId': Айди паспорта проверяемого 
+            'EnterBy': Крайняя дата въезда по разрешению
+            'Duration': Срок действия разрешения на въезд
+        """
         dic = {'info': {} }
         d = [{'NameofRegistration': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["NameofRegistration"] if successrate() else gibberish()},
                 {'PassportId': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["Id"] if successrate() else gibberish() + '-' + gibberish()}, 
@@ -52,6 +72,16 @@ class docugen:
         json.dump(permitgen(), outfile, indent=4)
 
     def vaccertgen():
+        """Генератор справке о вакцинации. Используется в сценариях 
+        
+        Данные:
+            'NameofRegistration': ФИ проверяемого
+            'PassportId': Айди паспорта проверяемого 
+            'Vaccine1-date': Дата третьей крайней вакцинации
+            'Vaccine2-date': Дата второй крайней вакцинации
+            'Vaccine3-date': Дата первой крайней вакцинации
+            'Duration': Срок действия справки (статичен, всегда равен 3 годам)
+        """
         dic = {'info': {} }
         d = [{'NameofRegistration': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["NameofRegistration"] if successrate() else gibberish()}, 
                 {'PassportId': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["Id"] if successrate() else gibberish() + '-' + gibberish()},
@@ -67,6 +97,14 @@ class docugen:
         json.dump(vaccertgen(), outfile, indent=4)
 
     def diplgen():
+        """Генератор дипломатического удостоверения. Используется в сценариях 
+        
+        Данные:
+            'NameofRegistration': ФИ проверяемого
+            'PassportId': Айди паспорта проверяемого 
+            'CountrySeal': Печать страны, присылающей дипломата
+            'ExpirationDate': Срок истечения действия дипломатического удостоверения
+        """
         dic = {'info': {} }
         d = [{'NameofRegistration': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["NameofRegistration"] if successrate() else gibberish()},
                 {'PassportId': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["Id"] if successrate() else gibberish() + '-' + gibberish()}, 
