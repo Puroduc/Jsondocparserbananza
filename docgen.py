@@ -4,14 +4,14 @@ import string
 import datetime
 
 surnamedict = ["Novak", "Ivano", "Petro", "Kovac", "Horvat", "Nowak", "Popescu", "Ionescu", "Dimitro", "Georgino", "Stojanovic", "Kowalski", "Novako", "Dragomiovr", "Petro", "Vukovic", "Ilic", "Moroz", "Shevchenko", "Belinsk"]
-"""Словарь действительных фамилий для генератора, глобальный, т.к. используется повсеместно"""
+"""Словарь действительных фамилий для генератора."""
 namedict = ["Ivan", "Anna", "Sofia", "Dimitri", "Olga", "Vera", "Marko", "Anya", "Emilia", "Casimir", "Lev", "Laszlo", "Zora", "Marek", "Natalia", "Ludmila", "Svetlana", "Yulia", "Daniel", "Viktor"]
-"""Словарь действительных имён для генератора, глобальный, т.к. используется повсеместно"""
+"""Словарь действительных имён для генератора."""
 statedict = ["Antegria", "Arstotzka", "Impor", "Kolechia", "Orbistan", "Republia", "Unitied Federation"]
-"""Словарь действительных стран для генератора, глобальный, т.к. используется повсеместно"""
+"""Словарь действительных стран для генератора."""
 
 def successrate():
-    """Высчитывает вероятность неверной ячейки с данными, в данной конфигурации с соотношением 95/5 действительных к ложным данным"""
+    """Высчитывает вероятность ложной ячейки с данными, в данной конфигурации с соотношением 95/5 действительных к ложным."""
     if random.randint(1, 20) != 20:
        return True
     else:
@@ -31,18 +31,18 @@ class docugen:
         """Генератор паспортов. Используется во всех сценариях.
         
         Данные:
-            'NameofRegistration': ФИ проверяемого
-            'Sex': Пол проверяемого
-            'CountryOfOrigin': Страна рождения проверяемого
-            'ExpirationDate': Срок истечения действия документа
-            'Id': Айди паспорта, используемый при оформлении всего сопутствующего пакета документов
+            'NameofRegistration': ФИ проверяемого - образуется из случайно взятых из соответствующих словарей фамилии и имени
+            'Sex': Пол проверяемого - выбирается путём коинтосса
+            'CountryOfOrigin': Страна рождения проверяемого - случайным образом берётся из словаря
+            'ExpirationDate': Срок истечения действия документа - генерируется случайным образом с возможностью быть просроченным
+            'Id': Айди паспорта, используемый при оформлении всего сопутствующего пакета документов - образуется из двух склеенных строк gibberish
         """
         dic = {'info': {} }
         d = [{'NameofRegistration': random.choice(surnamedict) + " " + random.choice(namedict) if successrate() else gibberish()}, 
-                {'Sex': 'M' if random.randint(1, 2) == 2 else 'F'}, 
-                {'CountryOfOrigin': random.choice(statedict) if successrate() else "Cobrastan"}, 
-                {'ExpirationDate': (datetime.datetime.now() + datetime.timedelta(weeks=random.randint(-10, 52))).strftime('%Y/%m/%d')},
-                {'Id': gibberish() + '-' + gibberish()}]
+             {'Sex': 'M' if random.randint(1, 2) == 2 else 'F'}, 
+             {'CountryOfOrigin': random.choice(statedict) if successrate() else "Cobrastan"}, 
+             {'ExpirationDate': (datetime.datetime.now() + datetime.timedelta(weeks=random.randint(-10, 52))).strftime('%Y/%m/%d')},
+             {'Id': gibberish() + '-' + gibberish()}]
         for i in d:
             dic['info'].update(i)
         return dic
@@ -60,8 +60,8 @@ class docugen:
         """
         dic = {'info': {} }
         d = [{'NameofRegistration': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["NameofRegistration"] if successrate() else gibberish()},
-                {'PassportId': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["Id"] if successrate() else gibberish() + '-' + gibberish()}, 
-                {'ExpirationDate': (datetime.datetime.now() + datetime.timedelta(days=random.randint(-10, 5))).strftime('%Y/%m/%d')}]
+             {'PassportId': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["Id"] if successrate() else gibberish() + '-' + gibberish()}, 
+             {'ExpirationDate': (datetime.datetime.now() + datetime.timedelta(days=random.randint(-10, 5))).strftime('%Y/%m/%d')}]
         for i in d:
             dic['info'].update(i)
         return dic
@@ -82,11 +82,11 @@ class docugen:
         """
         dic = {'info': {} }
         d = [{'NameofRegistration': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["NameofRegistration"] if successrate() else gibberish()}, 
-                {'PassportId': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["Id"] if successrate() else gibberish() + '-' + gibberish()},
-                {'Vaccine1-date': (datetime.datetime.now() + datetime.timedelta(weeks=random.randint(-170, 0))).strftime('%Y/%m/%d')},
-                {'Vaccine2-date': (datetime.datetime.now() + datetime.timedelta(weeks=random.randint(-170, 0))).strftime('%Y/%m/%d')},
-                {'Vaccine3-date': (datetime.datetime.now() + datetime.timedelta(weeks=random.randint(-170, 0))).strftime('%Y/%m/%d')},
-                {'Eligible for': '3 years'}]
+             {'PassportId': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["Id"] if successrate() else gibberish() + '-' + gibberish()},
+             {'Vaccine1-date': (datetime.datetime.now() + datetime.timedelta(weeks=random.randint(-170, 0))).strftime('%Y/%m/%d')},
+             {'Vaccine2-date': (datetime.datetime.now() + datetime.timedelta(weeks=random.randint(-170, 0))).strftime('%Y/%m/%d')},
+             {'Vaccine3-date': (datetime.datetime.now() + datetime.timedelta(weeks=random.randint(-170, 0))).strftime('%Y/%m/%d')},
+             {'Eligible for': '3 years'}]
         for i in d:
             dic['info'].update(i)
         return dic
@@ -105,9 +105,9 @@ class docugen:
         """
         dic = {'info': {} }
         d = [{'NameofRegistration': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["NameofRegistration"] if successrate() else gibberish()},
-                {'PassportId': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["Id"] if successrate() else gibberish() + '-' + gibberish()}, 
-                {'CountrySeal': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["CountryOfOrigin"] if successrate() else random.choice(statedict)},
-                {'ExpirationDate': (datetime.datetime.now() + datetime.timedelta(weeks=random.randint(-5, 52))).strftime('%Y/%m/%d')}]
+             {'PassportId': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["Id"] if successrate() else gibberish() + '-' + gibberish()}, 
+             {'CountrySeal': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["CountryOfOrigin"] if successrate() else random.choice(statedict)},
+             {'ExpirationDate': (datetime.datetime.now() + datetime.timedelta(weeks=random.randint(-5, 52))).strftime('%Y/%m/%d')}]
         for i in d:
             dic['info'].update(i)
         return dic
