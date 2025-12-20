@@ -3,7 +3,7 @@ import random
 import string
 import datetime
 
-surnamedict = ["Novak", "Ivanov", "Petrov", "Kovac", "Horvat", "Nowak", "Popescu", "Ionescu", "Dimitrov", "Georgiev", "Stojanovic", "Kowalski", "Novakov", "Dragomiovr", "Petrov", "Vukovic", "Ilic", "Moroz", "Shevchenko", "Belinsk"]
+surnamedict = ["Novak", "Ivano", "Petro", "Kovac", "Horvat", "Nowak", "Popescu", "Ionescu", "Dimitro", "Georgino", "Stojanovic", "Kowalski", "Novako", "Dragomiovr", "Petro", "Vukovic", "Ilic", "Moroz", "Shevchenko", "Belinsk"]
 """Словарь действительных фамилий для генератора, глобальный, т.к. используется повсеместно"""
 namedict = ["Ivan", "Anna", "Sofia", "Dimitri", "Olga", "Vera", "Marko", "Anya", "Emilia", "Casimir", "Lev", "Laszlo", "Zora", "Marek", "Natalia", "Ludmila", "Svetlana", "Yulia", "Daniel", "Viktor"]
 """Словарь действительных имён для генератора, глобальный, т.к. используется повсеместно"""
@@ -12,7 +12,7 @@ statedict = ["Antegria", "Arstotzka", "Impor", "Kolechia", "Orbistan", "Republia
 
 def successrate():
     """Высчитывает вероятность неверной ячейки с данными, в данной конфигурации с соотношением 95/5 действительных к ложным данным"""
-    if random.randint(1, 20) < 20:
+    if random.randint(1, 20) != 20:
        return True
     else:
         return False
@@ -46,7 +46,7 @@ class docugen:
         for i in d:
             dic['info'].update(i)
         return dic
-
+    
     with open('passport.json', 'w') as outfile:
         json.dump(passportgen(), outfile, indent=4)
 
@@ -56,14 +56,12 @@ class docugen:
         Данные:
             'NameofRegistration': ФИ проверяемого
             'PassportId': Айди паспорта проверяемого 
-            'EnterBy': Крайняя дата въезда по разрешению
-            'Duration': Срок действия разрешения на въезд
+            'ExpirationDate': Крайняя дата въезда по разрешению
         """
         dic = {'info': {} }
         d = [{'NameofRegistration': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["NameofRegistration"] if successrate() else gibberish()},
                 {'PassportId': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["Id"] if successrate() else gibberish() + '-' + gibberish()}, 
-                {'EnterBy': (datetime.datetime.now() + datetime.timedelta(days=random.randint(-10, 5))).strftime('%Y/%m/%d')},
-                {'Duration': str(datetime.timedelta(days=random.randint(3, 27)))}]
+                {'ExpirationDate': (datetime.datetime.now() + datetime.timedelta(days=random.randint(-10, 5))).strftime('%Y/%m/%d')}]
         for i in d:
             dic['info'].update(i)
         return dic
@@ -92,7 +90,7 @@ class docugen:
         for i in d:
             dic['info'].update(i)
         return dic
-
+    
     with open('vaccine.json', 'w') as outfile:
         json.dump(vaccertgen(), outfile, indent=4)
 
@@ -108,7 +106,7 @@ class docugen:
         dic = {'info': {} }
         d = [{'NameofRegistration': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["NameofRegistration"] if successrate() else gibberish()},
                 {'PassportId': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["Id"] if successrate() else gibberish() + '-' + gibberish()}, 
-                {'CountrySeal': random.choice(statedict) if successrate() else gibberish()},
+                {'CountrySeal': json.load(open("passport.json", mode="r", encoding="utf-8"))["info"]["CountryOfOrigin"] if successrate() else random.choice(statedict)},
                 {'ExpirationDate': (datetime.datetime.now() + datetime.timedelta(weeks=random.randint(-5, 52))).strftime('%Y/%m/%d')}]
         for i in d:
             dic['info'].update(i)
